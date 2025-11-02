@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Khuong Duy - Personal Website</title>
+    <style>
+        /* Basic style for notebook section */
+        #notebook {
+          background-color: #f9f9f9;
+          padding: 20px;
+          border: 1px solid #ddd;
+          border-radius: 10px;
+          margin-top: 40px;
+        }
+      
+        #noteInput {
+          width: 100%;
+          padding: 10px;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+          font-size: 14px;
+          resize: none;
+        }
+      
+        #addNoteButton {
+          margin-top: 10px;
+          padding: 8px 15px;
+          border: none;
+          background-color: #007bff;
+          color: white;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+      
+        #addNoteButton:hover {
+          background-color: #0056b3;
+        }
+      
+        #notesSection {
+          margin-top: 20px;
+        }
+      
+        .note {
+          background-color: white;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          padding: 10px;
+          margin-bottom: 10px;
+          font-size: 15px;
+        }
+      </style>
+</head>
+<body>
+    <header>
+        <h1>Le Khuong Duy</h1>
+        <img src="A7E1FF0E-470C-4CCA-A9F7-9F34A0E7E075.png" alt="Your photo" width="150" height="150">
+        <p>
+          Hi, My name is Le Khuong Duy, everyone usually calls me Duy Le.
+          I am a second year student at Fulbright University Vietnam, majoring in Economic.
+          </p>
+        
+    </header>
+    <!-- phần 2-->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I have been passionate about cars since I was a kid, and enjoyed reading articles about economics and finance.
+          That curiosity led me to major in Economics at Fulbright University Vietnam a path that I believe will help me achieve my dream of owning supercars in the future.
+          Currently, I’m building my skills in Microsoft Excel, Word, and data visualization for stock analysis, and I plan to pursue the CFA certification later on.
+          In my free time, I love researching luxury cars, studying stocks, and playing badminton.</p>
+    </section>
+    <!-- phần 3-->
+    <section id="portfolio">
+        <h2>My Projects</h2>
+        <ul>
+            <li>Project 1 – Build a Tank toy for poor children in Dst class</li>
+            <li>Project 2 – In Macroeconomic class i have a short project researching about Vietnam’s economic trends and consumer behavior.</li>
+        </ul>
+    </section>
+    <!-- phần 4-->
+    <section id="contact">
+        <h2>Contact</h2>
+      
+        <!-- Contact Information -->
+        <p>Feel free to reach out to me on any of the social networks below:</p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:duyyle0401@gmail.com">duyyle0401@gmail.com</a></li>
+          <li><strong>Phone:</strong> +84 913771818</li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1BFnYj6EQw/?mibextid=wwXIfr" target="_blank">Duy le</a></li>
+        </ul>
+      
+        <!-- Contact Form -->
+        <h3>Send Me a Message</h3>
+        <form onsubmit="sendMessage(event)">
+          <label for="name">Your Name:</label><br>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+      
+          <label for="message">Your Message:</label><br>
+          <textarea id="message" name="message" placeholder="Type your message here..." required></textarea><br><br>
+      
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+      
+      <script>
+        function sendMessage(event) {
+          event.preventDefault(); 
+          const name = document.getElementById("name").value.trim();
+          const message = document.getElementById("message").value.trim();
+      
+          if (name === "" || message === "") {
+            alert("Please fill out all fields before sending!");
+            return;
+          }
+      
+          alert(`Thank you, ${name}! Your message has been sent.`);
+          document.getElementById("name").value = "";
+          document.getElementById("message").value = "";
+        }
+      </script>
+      <!-- PART 2: NOTEBOOK FEATURE -->
+<section id="notebook">
+    <h2>My Personal Notebook</h2>
+    <p>Type your note below. Notes will disappear after refreshing the page.</p>
+  
+    <!-- Input area -->
+    <textarea id="noteInput" placeholder="Type your note here..." rows="4"></textarea>
+    <br>
+    <!-- Add Note button -->
+    <button id="addNoteButton">Add Note</button>
+  
+    <!-- Notes display area -->
+    <div id="notesSection"></div>
+  </section>
+  
+  <script>
+    // Select elements from DOM
+    const addNoteButton = document.getElementById("addNoteButton");
+    const noteInput = document.getElementById("noteInput");
+    const notesSection = document.getElementById("notesSection");
+  
+    // Add click event listener to the button
+    addNoteButton.addEventListener("click", function () {
+      const noteText = noteInput.value.trim(); // Get note content
+  
+      // If input is empty -> show alert
+      if (noteText === "") {
+        alert("Type your note please!!!");
+        return;
+      }
+  
+      // Create a new DOM element for the note
+      const newNote = document.createElement("div");
+      newNote.classList.add("note");
+      newNote.textContent = noteText;
+  
+      // Append the new note to the notes section
+      notesSection.appendChild(newNote);
+  
+      // Clear the input after adding
+      noteInput.value = "";
+    });
+  </script>
+  
+ 
+  
+    </body>
+</html>
